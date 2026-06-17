@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Media Kit — KINGNVIII / Creator Space Time</title>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --panel: #14141b;
+    --panel-2: #1b1b24;
+    --line: #2a2a36;
+    --ink: #f2f2f5;
+    --muted: #9a9aa8;
+    --accent: #c8a86b;     /* warm cinematic gold */
+    --accent-2: #6f7cff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .sheet { max-width: 820px; margin: 0 auto; padding: 0 28px 56px; }
+
+  /* hero */
+  .hero {
+    padding: 56px 28px 40px;
+    background:
+      radial-gradient(120% 90% at 80% -10%, rgba(111,124,255,0.18), transparent 60%),
+      radial-gradient(90% 70% at 0% 0%, rgba(200,168,107,0.16), transparent 55%),
+      var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner { max-width: 820px; margin: 0 auto; }
+  .kicker { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .brand { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .who { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .tagline { font-size: 19px; font-weight: 600; margin-top: 26px; max-width: 620px; line-height: 1.4; }
+  .tagline b { color: var(--accent); }
+
+  section { margin-top: 36px; }
+  h2 {
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 14px; font-weight: 700;
+  }
+  .lede { font-size: 15px; color: #d8d8df; }
+  blockquote {
+    margin: 18px 0 0; padding: 14px 18px; border-left: 2px solid var(--accent);
+    background: var(--panel); border-radius: 0 8px 8px 0; font-size: 15px; color: #e7e7ec; font-style: italic;
+  }
+
+  /* stat grid */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; }
+  .stat .v { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .stat .l { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+  /* pillars */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+  td .p { font-weight: 700; }
+  td .p.tech { color: var(--accent); }
+  .small { color: var(--muted); }
+
+  /* work / how */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 14px; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .links a { display: inline-block; margin: 4px 10px 4px 0; font-size: 13px; color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(111,124,255,0.4); }
+
+  .rates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .rate { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .rate .big { font-size: 22px; font-weight: 800; }
+  .rate .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .rate.feature { border-color: var(--accent); }
+  .rate.feature .big { color: var(--accent); }
+
+  /* contact */
+  .contact { margin-top: 40px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .contact .name { font-size: 16px; font-weight: 800; }
+  .contact .row { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .contact a { color: var(--ink); text-decoration: none; }
+  .foot { font-size: 12px; color: var(--muted); margin-top: 22px; text-align: center; }
+
+  @media (max-width: 640px) {
+    .stats, .rates { grid-template-columns: repeat(2, 1fr); }
+    .cols { grid-template-columns: 1fr; }
+    .brand { font-size: 32px; }
+  }
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff; }
+    .hero { background: var(--bg); }
+    /* keep the cinematic look in the exported PDF */
+    body, .hero, .stat, .card, .rate, .contact, blockquote, table {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Media Kit · 2026</div>
+      <div class="brand">KINGNVIII <span>/ Creator Space Time</span></div>
+      <div class="who">Nathan Littlejohn — "The Metaphoric" · @kingnviii · Austin, TX &amp; Richmond, VA</div>
+      <div class="tagline">Brand content that looks like <b>a film</b>, not an ad. Cinematic short-form at the intersection of film, music, fashion &amp; technology.</div>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <section>
+      <h2>Who I Am</h2>
+      <p class="lede">I'm a <b>filmmaker who makes content</b>. Where most creators shoot casually on a phone, I <i>direct</i> — every piece is part of <b>Creator Space Time</b>, a cinematic creative universe spanning film, music, fashion, and technology.</p>
+      <blockquote>"I make cinematic short-form about culture, creativity, and the future — and I collaborate with other creators to tell stories that don't look like everyone else's."</blockquote>
+    </section>
+
+    <section>
+      <h2>The Numbers — honest &amp; current</h2>
+      <div class="stats">
+        <div class="stat"><div class="v">~1,800</div><div class="l">Instagram followers (nano)</div></div>
+        <div class="stat"><div class="v">40–100</div><div class="l">Typical interactions / post</div></div>
+        <div class="stat"><div class="v">500+</div><div class="l">Top-performing reels</div></div>
+        <div class="stat"><div class="v">30–90s</div><div class="l">Cinematic short-form · IG + TikTok</div></div>
+      </div>
+      <p class="note">Why nano works in your favor: nano creators carry the <b>highest engagement</b> (5–15% vs 1–3% for mega), and my audience is creative-culture-aligned. You're buying production quality + a real engaged niche — not vanity reach.</p>
+    </section>
+
+    <section>
+      <h2>What I Make — 4 Content Pillars</h2>
+      <table>
+        <thead><tr><th>Pillar</th><th>What it is</th><th>Best brand fit</th></tr></thead>
+        <tbody>
+          <tr><td><span class="p tech">Technology</span></td><td>AI tools, creator gear, the future of content</td><td class="small">Cameras/drones, editing &amp; AI tools, audio (DJI, Adobe, Runway, Epidemic Sound)</td></tr>
+          <tr><td><span class="p">Fashion</span></td><td>Style through a filmmaker's frame — cinematic, not hauls</td><td class="small">Apparel, eyewear, streetwear wanting a cinematic lookbook</td></tr>
+          <tr><td><span class="p">Urban Lifestyle</span></td><td>Austin / Richmond streets, culture, real life</td><td class="small">Local / lifestyle, F&amp;B, place-based brands</td></tr>
+          <tr><td><span class="p">Promoting Creativity</span></td><td>BTS &amp; the real creative process</td><td class="small">Creator-economy tools, education, gear</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Featured Work &amp; Collaboration</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Recent reels</h3>
+          <div class="links">
+            <a href="https://www.instagram.com/reel/DZIlD7Nhwa5/">Reel 1 ↗</a>
+            <a href="https://www.instagram.com/reel/DVT8uohkfnW/">Reel 2 ↗</a>
+            <a href="https://www.instagram.com/reel/DSnpzxyEj9h/">Reel 3 ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Active collaboration</h3>
+          <p>Misha Pahl (@misha_pahl) — flagship fashion/comedy series <i>"He's the camera, she's the fit."</i> Cinematic camerawork + real styling, posted to both pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How We Can Work Together</h2>
+      <div class="rates">
+        <div class="rate feature">
+          <div class="big">UGC</div>
+          <div class="lbl">Cinematic short-form made for <b>your</b> channels — you own it, you run it. <b>Starter pack from $600</b> (3 videos, 3 hooks each, ad-usage incl.)</div>
+        </div>
+        <div class="rate">
+          <div class="big">Sponsored</div>
+          <div class="lbl">Integrated into a pillar in the Creator Space Time style, on my channels. From <b>$150 / reel</b>.</div>
+        </div>
+        <div class="rate">
+          <div class="big">Custom</div>
+          <div class="lbl">A spec ad or branded mini-film for a launch. Quoted per scope.</div>
+        </div>
+      </div>
+      <p class="note">Single cinematic UGC video from $175 ($230 for paid-ad usage). Full rate card available on request.</p>
+    </section>
+
+    <div class="contact">
+      <div class="name">Nathan Littlejohn — KINGNVIII / Creator Space Time</div>
+      <div class="row">📧 <a href="mailto:highlymetaphoric@gmail.com">highlymetaphoric@gmail.com</a> &nbsp;·&nbsp; 📱 703-344-8188 &nbsp;·&nbsp; 📸 <a href="https://instagram.com/kingnviii">instagram.com/kingnviii</a></div>
+      <div class="row">Built for brands who want content that feels <b>directed</b>, not filmed.</div>
+    </div>
+
+    <p class="foot">KINGNVIII / Creator Space Time · Media Kit 2026 · figures honest &amp; current as of this version</p>
+  </main>
+</body>
+</html>
